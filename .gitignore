@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+
+# Private webfonts and local design studies
+/public/licensed/*.woff2
+/type/
+/src/TypeStudy.jsx
+/src/WideTitle.jsx
+/src/study-main.jsx
+/src/type-study.css
+/assets/type-study/
+/assets/ballet*
+/assets/terzi-grid.woff
+/assets/employed.svg
+/assets/halftone.webp
+/assets/luvingdeluxe.webp
+/assets/sunset.webp
+/AGENTS.md
+/DESIGN.md
+/design-qa.md

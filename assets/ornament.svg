@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 16">
+  <title>Yarndings 12 Charted · 12121</title>
+  <defs>
+    <pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse">
+      <path fill="#090909" d="M0 0H1V.077H.077V1H0Z"/>
+    </pattern>
+    <path id="one" d="M4 4h3v3H4zM1 7h3v3H1zM7 7h3v3H7zM4 10h3v3H4z"/>
+    <path id="two" d="M4 4h3v3h3v3H7v3H4v-3H1V7h3z"/>
+  </defs>
+  <path fill="url(#grid)" d="M0 0H55V16H0Z"/>
+  <g fill="#090909">
+    <use href="#one"/>
+    <use href="#two" x="11"/>
+    <use href="#one" x="22"/>
+    <use href="#two" x="33"/>
+    <use href="#one" x="44"/>
+  </g>
+</svg>

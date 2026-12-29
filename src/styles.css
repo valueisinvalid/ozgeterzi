@@ -1,0 +1,318 @@
+@font-face {
+  font-family: CirrusCumulus;
+  src: url("../assets/CirrusCumulus.woff") format("woff");
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+:root {
+  --sans: "Output Sans", Arial, sans-serif;
+  --serif: "Lithographer Text", Georgia, serif;
+  --signature: CirrusCumulus, var(--sans);
+  font-family: var(--sans);
+  --pad: max(18px, 2.45vw);
+  --columns: 1fr 2fr;
+  --pink: #ff57af;
+  --badge-cream: #eee3c1;
+  --paper: #f7f6f3;
+  background: var(--paper);
+  color: #090909;
+  font-size: clamp(15px, 1.16vw, 21px);
+  letter-spacing: -.015em;
+  scroll-behavior: smooth;
+}
+body, h1, h2, h3, p { margin: 0 }
+img { display: block; width: 100% }
+a { color: inherit; text-decoration: none; text-underline-offset: .13em }
+a:hover, a:focus-visible, p a { text-decoration: underline; text-decoration-thickness: .06em }
+a svg { vertical-align: -.11em; display: inline-block; transition: transform .2s }
+a:hover svg { transform: translate(.12em, -.12em) }
+button { cursor: pointer; background: none; border: none; color: inherit; font: inherit }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+::selection { background: var(--pink); color: #111 }
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: white;
+  height: 100vh;
+  height: 100svh;
+  min-height: 320px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: crosshair;
+}
+.cover-photo, .cover canvas { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none }
+.cover-photo { object-fit: cover; object-position: 50% 86% }
+.original.painted h1, .reset { color: white; mix-blend-mode: difference }
+/* Let the fog show through the tiles behind the lettering. */
+.cover:not(.original) canvas {
+  mask-image: radial-gradient(ellipse 53% 40% at 20% 10%, rgb(0 0 0 / .32) 70%, black);
+}
+header {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 2vw;
+  margin: 0 var(--pad);
+  padding-top: max(4px, .75vw);
+  line-height: 1.1;
+  cursor: crosshair;
+}
+header a { display: flex; align-items: center; width: fit-content; min-height: 44px }
+header > a { font-size: 1.16rem; letter-spacing: -.03em }
+.signature { font: 1.4rem/1.1 var(--signature); letter-spacing: -.025em }
+nav { display: flex; justify-content: space-between }
+h1 {
+  position: relative;
+  width: fit-content;
+  font-size: min(3.27vw, 5.3svh, 66px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1;
+  margin: 5svh 0 0 calc(var(--pad) - .035em);
+  pointer-events: none;
+}
+/* Follow the wall as the 4:3 cover photo crops at the sides. */
+#top h1 {
+  position: absolute;
+  top: max(72px, 20%);
+  left: clamp(11.5%, 52.5% - 50svh, 13.5%);
+  margin: 0;
+}
+.wide-title {
+  display: block;
+  width: fit-content;
+  font: 340 .94em/1 var(--serif);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.wide-line {
+  display: block;
+  font-size: 1.394em;
+  height: 1em;
+  width: auto;
+  margin: .1em 0 0 auto;
+  overflow: visible;
+}
+.wide-line text { font: 345 104px var(--serif); letter-spacing: -.034em }
+.reset {
+  position: absolute;
+  bottom: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  right: calc(var(--pad) - 10px);
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+}
+.painted .reset, .reset:focus-visible { opacity: 1; pointer-events: auto }
+
+section, footer { padding: max(24px, 2.45vw) var(--pad) 5vw }
+section {
+  display: grid;
+  grid-template-columns: var(--columns);
+  column-gap: 2vw;
+  padding-block: clamp(36px, 4.5vw, 92px);
+}
+h2 { font: inherit; line-height: 1.2 }
+#about h2 { grid-area: 1 / 1; align-self: start }
+#about figure {
+  grid-area: 1 / 1;
+  place-self: center end;
+  width: 82%;
+  margin: 0;
+  text-align: center;
+}
+#about figcaption {
+  width: fit-content;
+  margin-inline: auto;
+  padding: .05em .25em;
+  background: var(--badge-cream);
+  font: 395 clamp(14px, 1.34vw, 24px)/1.22 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#about img {
+  width: 55%;
+  height: auto;
+  margin: .15em auto 0;
+  filter: grayscale(1);
+  /* Hide the tiny printed caption above the left lid in the original artwork. */
+  clip-path: polygon(0 8%, 53% 8%, 53% 0, 100% 0, 100% 100%, 0 100%);
+}
+#about p {
+  grid-area: 1 / 2;
+  align-self: center;
+  font: 380 clamp(21px, 2.35vw, 52px)/1.22 var(--serif);
+  letter-spacing: -.028em;
+  text-wrap: balance;
+}
+#about a { white-space: nowrap }
+#about a:hover { color: #ce136d }
+#work { border-top: 1px solid; align-items: start }
+.work-copy {
+  grid-column: 2 / -1;
+  font-size: clamp(17.5px, 1.68vw, 34px);
+  max-width: 54ch;
+  letter-spacing: -.02em;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.work-copy p + p { margin-top: .85em }
+.work-note {
+  grid-column: 2;
+  width: fit-content;
+  margin-top: clamp(28px, 3vw, 64px);
+  font-size: clamp(15px, 1.36vw, 27px);
+  letter-spacing: -.015em;
+  line-height: 1.3;
+}
+.ornament {
+  display: block;
+  width: fit-content;
+  margin-top: .65em;
+  font-size: 1.48em;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.ornament img { width: auto; height: 1em }
+.portrait {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  font: 370 1.17em/.98 var(--serif);
+  letter-spacing: -.034em;
+  word-spacing: .02em;
+  white-space: nowrap;
+  margin-left: .05em;
+}
+.portrait-trigger {
+  display: block;
+  padding: 0;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+/* The transparent padding keeps the route to the close box hoverable. */
+#portrait-window {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(132px, 36vw, 36svh);
+  padding-block: 6px;
+  color: #000;
+  font: 12px/1 var(--sans);
+  letter-spacing: 0;
+}
+#portrait-window[data-side="above"] { bottom: 100% }
+#portrait-window[data-side="below"] { top: 100% }
+.mac-window {
+  display: block;
+  background: #fff;
+  border: 1px solid;
+  box-shadow: 2px 2px #000;
+}
+.mac-bar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 19px;
+  border-bottom: 1px solid;
+}
+.mac-bar::before {
+  content: "";
+  position: absolute;
+  inset: 3px 2px 4px;
+  background: repeating-linear-gradient(#000 0 1px, transparent 1px 2px);
+}
+.mac-bar span { position: relative; background: #fff; padding: 0 5px }
+.mac-bar button {
+  position: absolute;
+  left: 5px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid;
+  box-shadow: 0 0 0 2px #fff;
+}
+.mac-bar button svg { display: block }
+.mac-bar button::after { content: ""; position: absolute; inset: -7px }
+.mac-bar button:is(:hover, :active) { background: #000; color: #fff; border-color: #000 }
+.mac-photo {
+  display: block;
+  position: relative;
+  margin: 2px;
+}
+.mac-photo img { height: auto; filter: brightness(1.08) }
+.mac-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(0 0 0 / .34) .4px, transparent .85px) 0 0 / 3px 3px;
+}
+footer { position: relative; background: #ffb6df; padding-bottom: var(--pad) }
+.employment-pin {
+  position: absolute;
+  top: 0;
+  right: var(--pad);
+  width: clamp(86px, 11.3vw, 180px);
+  aspect-ratio: 450 / 426;
+  overflow: hidden;
+  border-radius: 50%;
+  transform: translateY(-52%);
+  box-shadow: 1px 2px 2px #40051452, 5px 7px 10px #49132746;
+  pointer-events: none;
+}
+/* Frame the pin using coordinates from the 2720 × 1530 source photo. */
+.employment-pin img {
+  position: absolute;
+  width: calc(100% * 2720 / 900);
+  left: calc(-100% * 908 / 900);
+  top: calc(-100% * 344 / 852);
+}
+.email { font-size: 4.7vw; letter-spacing: -.045em; margin: 6vw auto; display: block; width: fit-content }
+footer div { display: flex; align-items: baseline; column-gap: clamp(14px, 2.5vw, 50px) }
+footer div a:last-child { margin-left: auto }
+
+/* The bridge rises in the frame on wide screens. */
+@media (min-aspect-ratio: 5/3) {
+  #top h1 { top: max(60px, 15%) }
+}
+@media (max-aspect-ratio: 1/1) {
+  h1 { font-size: 4.6vw }
+  #top h1 { left: var(--pad); top: max(114px, 23%) }
+  .cover-photo { object-position: 20% 86% }
+  .cover:not(.original) canvas {
+    mask-image: linear-gradient(rgb(0 0 0 / .32) 26%, black 44%);
+  }
+}
+@media (max-width: 700px) {
+  header { display: block; padding-top: 6px }
+  h1 { font-size: min(6.9vw, 5.6svh); margin-top: 4svh }
+  section, footer { padding-block: 24px 44px }
+  section { display: flex; flex-direction: column; gap: 30px }
+  #about { display: grid; grid-template-columns: 1fr; row-gap: 20px }
+  #about img { width: min(20vw, 90px) }
+  #about p { grid-area: 2 / 1 / 3 / -1; font-size: clamp(19px, 5.4vw, 27px); text-wrap: pretty }
+  .work-note { margin-top: 0 }
+  .employment-pin { width: clamp(82px, 23vw, 96px); transform: translateY(-46%) }
+  .email { font-size: 6.1vw; margin-block: 17vw }
+}
+@media (max-width: 700px) and (orientation: landscape) {
+  header { display: grid; grid-template-columns: 36% 1fr; font-size: 14px }
+  header > a { font-size: 1.05rem }
+  .cover:not(.original) canvas {
+    mask-image: linear-gradient(rgb(0 0 0 / .32) 15%, black 37%);
+  }
+}
+@media (max-width: 525px) and (orientation: landscape) {
+  header { display: block }
+  #top h1 { top: 104px }
+  .cover:not(.original) canvas { mask-image: linear-gradient(rgb(0 0 0 / .32) 32%, black 55%) }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto }
+  * { transition: none !important }
+}
