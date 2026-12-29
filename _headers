@@ -1,0 +1,12 @@
+/assets/licensed/*
+  ! Access-Control-Allow-Origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex
+
+/src/*.css
+  ! Cache-Control
+  Cache-Control: no-cache
+
+/portfolio.js
+  ! Cache-Control
+  Cache-Control: no-cache

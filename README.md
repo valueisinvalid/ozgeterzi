@@ -6,4 +6,4 @@ Run `npm ci` followed by `npm run dev` for local development. Run `npm run build
 
 For hosts that serve the repository root directly, `index.html` uses the stylesheet in `src` and the compiled `portfolio.js`. Run `npm run build:static` after editing the React source and commit the updated bundle.
 
-The public version uses CirrusCumulus and system fallback fonts. The two private webfont files referenced in `src/licensed.css` stay out of Git. Vite uses them when both files are available in `public/licensed`.
+Local and live pages use CirrusCumulus and the same Output Sans and Lithographer Text web subsets. The DJR assets in `assets/licensed` are licensed specifically for this portfolio. See the accompanying license. Keep full font files in the ignored `.local-fonts` directory, outside `public`.

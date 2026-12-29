@@ -1,3 +1,5 @@
+@import "./licensed.css";
+
 @font-face {
   font-family: CirrusCumulus;
   src: url("../assets/CirrusCumulus.woff") format("woff");
@@ -10,6 +12,7 @@
   --serif: "Lithographer Text", Georgia, serif;
   --signature: CirrusCumulus, var(--sans);
   font-family: var(--sans);
+  font-synthesis: none;
   --pad: max(18px, 2.45vw);
   --columns: 1fr 2fr;
   --pink: #ff57af;
@@ -48,7 +51,9 @@ button { cursor: pointer; background: none; border: none; color: inherit; font: 
 .original.painted h1, .reset { color: white; mix-blend-mode: difference }
 /* Let the fog show through the tiles behind the lettering. */
 .cover:not(.original) canvas {
-  mask-image: radial-gradient(ellipse 53% 40% at 20% 10%, rgb(0 0 0 / .32) 70%, black);
+  --trail-mask: radial-gradient(ellipse 53% 40% at 20% 10%, rgb(0 0 0 / .32) 70%, black);
+  -webkit-mask-image: var(--trail-mask);
+  mask-image: var(--trail-mask);
 }
 header {
   position: relative;
@@ -178,7 +183,7 @@ h2 { font: inherit; line-height: 1.2 }
   line-height: 1;
   letter-spacing: 0;
 }
-.ornament img { width: auto; height: 1em }
+.ornament img { width: 3.4375em; height: 1em }
 .portrait {
   position: relative;
   display: inline-block;
@@ -255,6 +260,7 @@ h2 { font: inherit; line-height: 1.2 }
 footer { position: relative; background: #ffb6df; padding-bottom: var(--pad) }
 .employment-pin {
   position: absolute;
+  z-index: 1;
   top: 0;
   right: var(--pad);
   width: clamp(86px, 11.3vw, 180px);
@@ -268,9 +274,11 @@ footer { position: relative; background: #ffb6df; padding-bottom: var(--pad) }
 /* Frame the pin using coordinates from the 2720 × 1530 source photo. */
 .employment-pin img {
   position: absolute;
-  width: calc(100% * 2720 / 900);
-  left: calc(-100% * 908 / 900);
-  top: calc(-100% * 344 / 852);
+  width: 302.2222%;
+  max-width: none;
+  height: auto;
+  left: -100.8889%;
+  top: -40.3756%;
 }
 .email { font-size: 4.7vw; letter-spacing: -.045em; margin: 6vw auto; display: block; width: fit-content }
 footer div { display: flex; align-items: baseline; column-gap: clamp(14px, 2.5vw, 50px) }
@@ -285,7 +293,7 @@ footer div a:last-child { margin-left: auto }
   #top h1 { left: var(--pad); top: max(114px, 23%) }
   .cover-photo { object-position: 20% 86% }
   .cover:not(.original) canvas {
-    mask-image: linear-gradient(rgb(0 0 0 / .32) 26%, black 44%);
+    --trail-mask: linear-gradient(rgb(0 0 0 / .32) 26%, black 44%);
   }
 }
 @media (max-width: 700px) {
@@ -304,13 +312,13 @@ footer div a:last-child { margin-left: auto }
   header { display: grid; grid-template-columns: 36% 1fr; font-size: 14px }
   header > a { font-size: 1.05rem }
   .cover:not(.original) canvas {
-    mask-image: linear-gradient(rgb(0 0 0 / .32) 15%, black 37%);
+    --trail-mask: linear-gradient(rgb(0 0 0 / .32) 15%, black 37%);
   }
 }
 @media (max-width: 525px) and (orientation: landscape) {
   header { display: block }
   #top h1 { top: 104px }
-  .cover:not(.original) canvas { mask-image: linear-gradient(rgb(0 0 0 / .32) 32%, black 55%) }
+  .cover:not(.original) canvas { --trail-mask: linear-gradient(rgb(0 0 0 / .32) 32%, black 55%) }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }

@@ -1,18 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55 16">
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 55 16" fill="#090909">
   <title>Yarndings 12 Charted · 12121</title>
-  <defs>
-    <pattern id="grid" width="1" height="1" patternUnits="userSpaceOnUse">
-      <path fill="#090909" d="M0 0H1V.077H.077V1H0Z"/>
-    </pattern>
-    <path id="one" d="M4 4h3v3H4zM1 7h3v3H1zM7 7h3v3H7zM4 10h3v3H4z"/>
-    <path id="two" d="M4 4h3v3h3v3H7v3H4v-3H1V7h3z"/>
-  </defs>
-  <path fill="url(#grid)" d="M0 0H55V16H0Z"/>
-  <g fill="#090909">
-    <use href="#one"/>
-    <use href="#two" x="11"/>
-    <use href="#one" x="22"/>
-    <use href="#two" x="33"/>
-    <use href="#one" x="44"/>
-  </g>
+  <!-- Explicit lines avoid subpixel pattern tiles turning solid in WebKit. -->
+  <path fill="none" stroke="#090909" stroke-width=".2" stroke-opacity=".38"
+    d="M0 0V16M1 0V16M2 0V16M3 0V16M4 0V16M5 0V16M6 0V16M7 0V16M8 0V16M9 0V16M10 0V16M11 0V16M12 0V16M13 0V16M14 0V16M15 0V16M16 0V16M17 0V16M18 0V16M19 0V16M20 0V16M21 0V16M22 0V16M23 0V16M24 0V16M25 0V16M26 0V16M27 0V16M28 0V16M29 0V16M30 0V16M31 0V16M32 0V16M33 0V16M34 0V16M35 0V16M36 0V16M37 0V16M38 0V16M39 0V16M40 0V16M41 0V16M42 0V16M43 0V16M44 0V16M45 0V16M46 0V16M47 0V16M48 0V16M49 0V16M50 0V16M51 0V16M52 0V16M53 0V16M54 0V16M55 0V16
+       M0 0H55M0 1H55M0 2H55M0 3H55M0 4H55M0 5H55M0 6H55M0 7H55M0 8H55M0 9H55M0 10H55M0 11H55M0 12H55M0 13H55M0 14H55M0 15H55M0 16H55"/>
+  <path d="M4 4h3v3H4zM1 7h3v3H1zM7 7h3v3H7zM4 10h3v3H4z
+           M15 4h3v3h3v3h-3v3h-3v-3h-3V7h3z
+           M26 4h3v3h-3zM23 7h3v3h-3zM29 7h3v3h-3zM26 10h3v3h-3z
+           M37 4h3v3h3v3h-3v3h-3v-3h-3V7h3z
+           M48 4h3v3h-3zM45 7h3v3h-3zM51 7h3v3h-3zM48 10h3v3h-3z"/>
 </svg>

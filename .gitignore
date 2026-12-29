@@ -5,6 +5,7 @@ dist/
 .env.*
 
 # Private webfonts and local design studies
+/.local-fonts/
 /public/licensed/*.woff2
 /type/
 /src/TypeStudy.jsx

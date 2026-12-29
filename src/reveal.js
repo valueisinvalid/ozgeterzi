@@ -3,6 +3,7 @@ export function attachReveal(cover, urls, mode) {
   const canvas = cover.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const photos = urls.map(() => new Image());
+  const ready = image => image.complete && image.naturalWidth > 0;
   const nextLayer = layer => (layer + 1) % (photos.length + 1);
   let grid, previous;
   let seeded = true;
@@ -12,16 +13,24 @@ export function attachReveal(cover, urls, mode) {
     const x = index % cols * tile;
     const y = Math.floor(index / cols) * tile;
     const layer = layers[index];
-    ctx.clearRect(x, y, tile, tile);
-    if (!layer || !opacity[index]) return;
-    const image = photos[layer - 1];
-    if (!image.naturalWidth) return;
+    if (!layer || !opacity[index]) {
+      ctx.clearRect(x, y, tile, tile);
+      return;
+    }
+    // Keep the stroke visible when the desired photo is still in transit.
+    const requested = photos[layer - 1];
+    const image = ready(requested) ? requested : photos.find(ready);
+    if (!image) return;
+    // Don't sample beyond the edge of the source in partial edge tiles.
+    const width = Math.min(tile, canvas.width - x);
+    const height = Math.min(tile, canvas.height - y);
     const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
     const left = (image.naturalWidth * scale - canvas.width) / 2;
     const top = (image.naturalHeight * scale - canvas.height) / 2;
+    if (opacity[index] < 255) ctx.clearRect(x, y, width, height);
     ctx.globalAlpha = opacity[index] / 255;
     ctx.drawImage(image, (x + left) / scale, (y + top) / scale,
-      tile / scale, tile / scale, x, y, tile, tile);
+      width / scale, height / scale, x, y, width, height);
   }
 
   // Only new strokes retire old tiles. Keep the layer index for the next visit.
@@ -66,9 +75,10 @@ export function attachReveal(cover, urls, mode) {
 
   function resize() {
     const { clientWidth: w, clientHeight: h } = cover;
-    if (grid?.w === w && grid.h === h) return;
+    if (!w || !h) return;
+    const density = Math.min(window.devicePixelRatio, 2, Math.sqrt(16000000 / (w * h)));
+    if (grid?.w === w && grid.h === h && grid.density === density) return;
     const old = grid;
-    const density = Math.min(window.devicePixelRatio, 2);
     const width = canvas.width = Math.round(w * density);
     const height = canvas.height = Math.round(h * density);
     const tile = Math.round(Math.max(32, Math.min(68, w / 24)) * density);
@@ -101,14 +111,17 @@ export function attachReveal(cover, urls, mode) {
   }
 
   function point(event) {
-    if (!event.isPrimary || event.target.closest("header, button")) {
+    if (!grid || !event.isPrimary || event.target.closest("header, button")) {
       previous = null;
       return;
     }
     const rect = cover.getBoundingClientRect();
     const { density, tile, cols, layers, trail, opacity } = grid;
     const x = event.clientX - rect.left, y = event.clientY - rect.top;
-    if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) return;
+    if (x < 0 || y < 0 || x >= rect.width || y >= rect.height) {
+      previous = null;
+      return;
+    }
     const col = Math.min(cols - 1, Math.floor(x * density / tile));
     const row = Math.min(grid.rows - 1, Math.floor(y * density / tile));
     const dx = previous ? col - previous.col : 0;
@@ -135,6 +148,7 @@ export function attachReveal(cover, urls, mode) {
   }
 
   function reset() {
+    if (!grid) return;
     seeded = false;
     previous = null;
     grid.layers.fill(0);
@@ -148,16 +162,24 @@ export function attachReveal(cover, urls, mode) {
   const options = { signal: controller.signal, passive: true };
   for (const type of ["pointerdown", "pointermove"]) cover.addEventListener(type, point, options);
   for (const type of ["pointerup", "pointerleave", "pointercancel"]) cover.addEventListener(type, lift, options);
+  window.addEventListener("blur", lift, options);
+  window.addEventListener("scroll", lift, options);
   const observer = new ResizeObserver(resize);
   observer.observe(cover);
   resize();
   photos.forEach((image, index) => {
-    image.fetchPriority = index === 0 ? "auto" : "low";
+    image.fetchPriority = index < 2 ? "auto" : "low";
     image.onload = () => {
+      if (!grid) return;
       // A fast stroke or reset may have moved on while this photo loaded.
       for (const i of grid.trail) {
-        if (grid.layers[i] === index + 1) paint(i);
+        const layer = grid.layers[i];
+        if (layer === index + 1 || !ready(photos[layer - 1])) paint(i);
       }
+    };
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = urls[index];
     };
     image.src = urls[index];
   });
@@ -166,7 +188,7 @@ export function attachReveal(cover, urls, mode) {
     destroy() {
       controller.abort();
       observer.disconnect();
-      photos.forEach(image => { image.onload = null; });
+      photos.forEach(image => { image.onload = image.onerror = null; });
     }
   };
 }

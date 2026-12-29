@@ -15,7 +15,7 @@ import branches from "../assets/branches.webp";
 import keys from "../assets/keys.webp";
 import rain from "../assets/rain-in-agva.webp";
 import portrait from "../assets/portrait.webp";
-import ornament from "../assets/ornament.svg";
+import ornament from "../assets/ornament.svg?rev=2";
 
 const behance = "https://www.behance.net/valueisinvalid";
 const linkedin = "https://www.linkedin.com/in/mozgeterzi/";
@@ -134,7 +134,7 @@ export function App() {
         <h2>about</h2>
         <figure>
           <figcaption>I Love Tools for the New World</figcaption>
-          <img src={keys} loading="lazy" alt="Two glass jars filled with Ctrl, Command and Z keys"
+          <img src={keys} alt="Two glass jars filled with Ctrl, Command and Z keys"
             width="1907" height="1814" />
         </figure>
         <p>I’m Melike Özge Terzi. I study software engineering at Işık University and lead the AI team at ThiaLabs. I also took all the photos in the <a href="#top">cursor trail</a>.</p>
@@ -150,7 +150,7 @@ export function App() {
       </section>
       <footer id="contact">
         <span className="employment-pin">
-          <img src={employed} alt="I Love Being Employed" loading="lazy" />
+          <img src={employed} alt="I Love Being Employed" loading="eager" />
         </span>
         <h2>contact</h2>
         <a className="email" href={'mailto:' + email}>{email}</a>

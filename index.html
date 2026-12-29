@@ -3,12 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="preload" href="./assets/licensed/output-portfolio.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/licensed/lithographer-portfolio.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/cyclist.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/glassware.webp" as="image" />
+    <link rel="stylesheet" href="./src/styles.css?rev=2" />
     <meta name="description" content="Melike Özge Terzi — software engineering, web projects and visual experiments." />
     <title>Melike Özge Terzi</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./portfolio.js"></script>
+    <script type="module" src="./portfolio.js?rev=2"></script>
   </body>
 </html>
