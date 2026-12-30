@@ -16,7 +16,6 @@
   --pad: max(18px, 2.45vw);
   --columns: 1fr 2fr;
   --pink: #ff57af;
-  --badge-cream: #eee3c1;
   --paper: #f7f6f3;
   background: var(--paper);
   color: #090909;
@@ -123,63 +122,41 @@ section {
   padding-block: clamp(36px, 4.5vw, 92px);
 }
 h2 { font: inherit; line-height: 1.2 }
-#about h2 { grid-area: 1 / 1; align-self: start }
-#about figure {
-  grid-area: 1 / 1;
-  place-self: center end;
-  width: 82%;
-  margin: 0;
-  text-align: center;
-}
-#about figcaption {
-  width: fit-content;
-  margin-inline: auto;
-  padding: .05em .25em;
-  background: var(--badge-cream);
-  font: 395 clamp(14px, 1.34vw, 24px)/1.22 var(--serif);
-  letter-spacing: -.025em;
-  text-wrap: balance;
-}
-#about img {
-  width: 55%;
-  height: auto;
-  margin: .15em auto 0;
-  filter: grayscale(1);
-  /* Hide the tiny printed caption above the left lid in the original artwork. */
-  clip-path: polygon(0 8%, 53% 8%, 53% 0, 100% 0, 100% 100%, 0 100%);
-}
 #about p {
-  grid-area: 1 / 2;
-  align-self: center;
   font: 380 clamp(21px, 2.35vw, 52px)/1.22 var(--serif);
   letter-spacing: -.028em;
   text-wrap: balance;
 }
-#about a { white-space: nowrap }
+#about .intro { margin-inline-end: .09em }
+#about .signature {
+  font-size: 1.02em;
+  line-height: 1;
+  letter-spacing: -.005em;
+  margin-inline: .14em .035em;
+}
+#about .signature, #about a { white-space: nowrap }
 #about a:hover { color: #ce136d }
 #work { border-top: 1px solid; align-items: start }
-.work-copy {
+.work-copy, .work-note {
   grid-column: 2 / -1;
   font-size: clamp(17.5px, 1.68vw, 34px);
-  max-width: 54ch;
   letter-spacing: -.02em;
   line-height: 1.32;
+}
+.work-copy {
+  max-width: 54ch;
   text-wrap: pretty;
 }
 .work-copy p + p { margin-top: .85em }
 .work-note {
-  grid-column: 2;
   width: fit-content;
   margin-top: clamp(28px, 3vw, 64px);
-  font-size: clamp(15px, 1.36vw, 27px);
-  letter-spacing: -.015em;
-  line-height: 1.3;
 }
 .ornament {
   display: block;
   width: fit-content;
   margin-top: .65em;
-  font-size: 1.48em;
+  font-size: clamp(22px, 2vw, 40px);
   line-height: 1;
   letter-spacing: 0;
 }
@@ -188,7 +165,7 @@ h2 { font: inherit; line-height: 1.2 }
   position: relative;
   display: inline-block;
   width: fit-content;
-  font: 370 1.17em/.98 var(--serif);
+  font: 370 1em/.98 var(--serif);
   letter-spacing: -.034em;
   word-spacing: .02em;
   white-space: nowrap;
@@ -301,9 +278,7 @@ footer div a:last-child { margin-left: auto }
   h1 { font-size: min(6.9vw, 5.6svh); margin-top: 4svh }
   section, footer { padding-block: 24px 44px }
   section { display: flex; flex-direction: column; gap: 30px }
-  #about { display: grid; grid-template-columns: 1fr; row-gap: 20px }
-  #about img { width: min(20vw, 90px) }
-  #about p { grid-area: 2 / 1 / 3 / -1; font-size: clamp(19px, 5.4vw, 27px); text-wrap: pretty }
+  #about p { font-size: clamp(19px, 5.4vw, 27px); text-wrap: pretty }
   .work-note { margin-top: 0 }
   .employment-pin { width: clamp(82px, 23vw, 96px); transform: translateY(-46%) }
   .email { font-size: 6.1vw; margin-block: 17vw }

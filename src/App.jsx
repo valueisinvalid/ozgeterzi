@@ -12,12 +12,10 @@ import wildflowers from "../assets/wildflowers.webp";
 import clouds from "../assets/clouds.webp";
 import cabin from "../assets/cabin.webp";
 import branches from "../assets/branches.webp";
-import keys from "../assets/keys.webp";
 import rain from "../assets/rain-in-agva.webp";
 import portrait from "../assets/portrait.webp";
 import ornament from "../assets/ornament.svg?rev=2";
 
-const behance = "https://www.behance.net/valueisinvalid";
 const linkedin = "https://www.linkedin.com/in/mozgeterzi/";
 const email = "terzimelikeozge@gmail.com";
 const revealPhotos = [glassware, rain, wildflowers, branches, clouds, cabin];
@@ -132,17 +130,15 @@ export function App() {
       <Cover />
       <section id="about">
         <h2>about</h2>
-        <figure>
-          <figcaption>I Love Tools for the New World</figcaption>
-          <img src={keys} alt="Two glass jars filled with Ctrl, Command and Z keys"
-            width="1907" height="1814" />
-        </figure>
-        <p>I’m Melike Özge Terzi. I study software engineering at Işık University and lead the AI team at ThiaLabs. I also took all the photos in the <a href="#top">cursor trail</a>.</p>
+        <p>
+          <span className="intro">I’m <span className="signature">Melike Özge Terzi</span>.</span>{" "}
+          I study software engineering at Işık University and lead the AI team at ThiaLabs. I also took all the photos in the <a href="#top">cursor trail</a>.
+        </p>
       </section>
       <section id="work">
         <h2>what do i work on</h2>
         <div className="work-copy">
-          <p>I worked on anomaly detection using machine vibration data.</p>
+          <p>I analyzed machine vibration data to detect anomalies.</p>
           <p>I’ve also built recommendation systems that learn from how people shop and suggest products they might like.</p>
           <p>How do you protect people’s privacy without making fraud harder to spot? I’ve proposed a study using synthetic bank transactions to find out.</p>
         </div>
@@ -155,7 +151,6 @@ export function App() {
         <h2>contact</h2>
         <a className="email" href={'mailto:' + email}>{email}</a>
         <div>
-          <External href={behance}>Behance</External>
           <External href={linkedin}>LinkedIn</External>
           <a href="#top">back to top <ArrowUp aria-hidden="true" /></a>
         </div>
